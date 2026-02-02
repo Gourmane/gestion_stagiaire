@@ -1,0 +1,495 @@
+/* =========================================
+   GLOBAL DESIGN SYSTEM - SaaS/Dashboard UI
+   ========================================= */
+
+:root {
+  /* COLORS */
+  --bg-body: #FAFAFB;
+  /* Background principal (blanc cassé) */
+  --bg-card: #FFFFFF;
+  /* Fond des cartes */
+
+  --text-primary: #111827;
+  /* Gris très foncé (Titres) */
+  --text-secondary: #6B7280;
+  /* Gris moyen (Textes) */
+  --text-muted: #9CA3AF;
+  /* Gris clair (Placeholders) */
+
+  --primary: #05657E;
+  /* Professional Teal/Blue primary theme */
+  --primary-hover: #045266;
+
+  --link-color: #2563EB;
+  /* Bleu liens */
+  --link-hover: #1D4ED8;
+
+  --border-color: #E5E7EB;
+  /* Bordures fines */
+
+  --danger: #EF4444;
+  /* Erreurs / Suppression */
+  --success: #10B981;
+  /* Succès */
+  --warning: #F59E0B;
+
+  /* SHADOWS & RADIUS */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* RESET & BASE */
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* UTILITIES */
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* COMPONENTS */
+
+/* Dashboard Content Container */
+.dashboard-content {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.card-custom {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.card-custom:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.card-title-custom {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Form Elements */
+.form-control,
+.form-select {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(5, 101, 126, 0.1);
+  outline: none;
+}
+
+/* Input Group Icon Styling */
+.input-group-text {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-right: none;
+  color: var(--text-muted);
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+.input-group .form-control:focus {
+  border-color: var(--border-color);
+  box-shadow: none;
+  border-left: none;
+}
+
+.input-group:focus-within .input-group-text {
+  border-color: var(--primary);
+}
+
+.input-group:focus-within .form-control {
+  border-color: var(--primary);
+}
+
+/* Buttons */
+.btn-primary-custom {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--primary-hover);
+  color: white;
+  text-decoration: none;
+}
+
+.btn-outline-custom {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.btn-outline-custom:hover {
+  border-color: var(--text-secondary);
+  background-color: #F9FAFB;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.btn-danger-custom {
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid transparent;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.btn-danger-custom:hover {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  text-decoration: none;
+  color: var(--danger);
+}
+
+/* Tables */
+.table-custom {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-custom th {
+  background-color: #F9FAFB;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.table-custom td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.table-custom tr:last-child td {
+  border-bottom: none;
+}
+
+.table-custom tr:hover td {
+  background-color: #F9FAFB;
+}
+
+/* Badges / Chips */
+.badge-custom {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.badge-blue {
+  background-color: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badge-green {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.badge-gray {
+  background-color: #F3F4F6;
+  color: #374151;
+}
+
+.avatar-initials {
+  width: 40px;
+  height: 40px;
+  background-color: #E5E7EB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* SPLIT LOGIN PAGE SPECIFICS */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: #FAFAFB;
+}
+
+.split-auth-container {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  min-height: 550px;
+}
+
+/* Left Side - Colored Panel */
+.auth-intro {
+  flex: 0 0 40%;
+  background: linear-gradient(135deg, var(--primary) 0%, #044E61 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+}
+
+.auth-intro h2 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.auth-intro p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.btn-switch-mode {
+  border: 2px solid white;
+  color: white;
+  padding: 0.6rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.btn-switch-mode:hover {
+  background: white;
+  color: var(--primary);
+}
+
+/* Right Side - Form Panel */
+.auth-form-side {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+}
+
+.auth-header-title {
+  font-size: 1.75rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-group-custom {
+  margin-bottom: 1.25rem;
+}
+
+/* Responsive Handling */
+@media (max-width: 768px) {
+  .split-auth-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .auth-intro {
+    padding: 2rem;
+    flex: 0 0 auto;
+  }
+
+  .auth-form-side {
+    padding: 2rem;
+  }
+}
+
+
+/* Post Feed (Twitter Style) - Preserved */
+.post-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: white;
+  transition: background-color 0.15s ease;
+  position: relative;
+}
+
+.post-item:hover {
+  background-color: #F7F9F9;
+}
+
+.post-avatar-wrapper {
+  flex-shrink: 0;
+}
+
+.post-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-content {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.post-author {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.post-time {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.post-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.post-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.post-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.post-action-btn:hover {
+  color: var(--link-color);
+}
+
+.post-action-btn.delete:hover {
+  color: var(--danger);
+}
+
+.edit-form-container {
+  display: none;
+  margin-top: 0.5rem;
+}
+
+.post-item.editing .post-text,
+.post-item.editing .post-actions {
+  display: none;
+}
+
+.post-item.editing .edit-form-container {
+  display: block;
+}
